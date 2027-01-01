@@ -41,7 +41,7 @@ Every entry here answered **HTTP 200 with no key** when we called it. Dead ones 
 - **Home** — animated hero, real counters (115 APIs, 13 categories, 0 keys), featured APIs, category shelves
 - **Browse** — instant search + category chips over the whole catalog
 - **Try It** — pick any API, run it live, copy curl or fetch code
-- **Categories / Guide / Pricing** — shelves, the 2-minute guide, and the honest ₹0
+- **Categories / Guide / Pricing** — shelves, the 2-minute guide, and the honest $0
 
 ## System Architecture
 
@@ -188,7 +188,7 @@ Full real output in `sample-output.txt`.
 | Account / key | mixed, many need keys | account + key required | **none, ever** |
 | Dead links | common | n/a | **removed — 115 verified 1 Jan 2027** |
 | Try before coding | no | dashboard test | **one click, real response** |
-| Price | free list | per-call after free tier | **₹0** |
+| Price | free list | per-call after free tier | **$0** |
 | Size | thousands | thousands | 115 curated that actually work |
 
 ## Roadmap
