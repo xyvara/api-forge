@@ -736,5 +736,302 @@
     "endpoint": "https://api.gbif.org/v1/species/match?name=Panthera%20tigris",
     "auth": "none",
     "docs": "https://techdocs.gbif.org/en/openapi/"
+  },
+  {
+    "id": "open-meteo-air",
+    "name": "Open-Meteo Air Quality",
+    "what": "Air quality: PM2.5, PM10, ozone — any coordinates",
+    "category": "Weather",
+    "endpoint": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=52.37&longitude=4.89&current=pm10",
+    "auth": "none",
+    "docs": "https://open-meteo.com/en/docs/air-quality-api"
+  },
+  {
+    "id": "open-meteo-archive",
+    "name": "Open-Meteo Historical",
+    "what": "Historical weather archive back to 1940",
+    "category": "Weather",
+    "endpoint": "https://archive-api.open-meteo.com/v1/archive?latitude=52.37&longitude=4.89&start_date=2026-01-01&end_date=2026-01-02&daily=temperature_2m_max",
+    "auth": "none",
+    "docs": "https://open-meteo.com/en/docs/historical-weather-api"
+  },
+  {
+    "id": "rainviewer",
+    "name": "RainViewer Radar",
+    "what": "Live weather radar tiles and nowcast timestamps",
+    "category": "Weather",
+    "endpoint": "https://api.rainviewer.com/public/weather-maps.json",
+    "auth": "none",
+    "docs": "https://www.rainviewer.com/api.html"
+  },
+  {
+    "id": "binance-ticker",
+    "name": "Binance Ticker",
+    "what": "Binance spot price for any trading pair (public market data)",
+    "category": "Crypto & Finance",
+    "endpoint": "https://data-api.binance.vision/api/v3/ticker/price?symbol=BTCUSDT",
+    "auth": "none",
+    "docs": "https://developers.binance.com/docs/binance-spot-api-docs/rest-api/market-data-endpoints"
+  },
+  {
+    "id": "coinbase-spot",
+    "name": "Coinbase Spot",
+    "what": "Coinbase spot price for any pair",
+    "category": "Crypto & Finance",
+    "endpoint": "https://api.coinbase.com/v2/prices/BTC-USD/spot",
+    "auth": "none",
+    "docs": "https://docs.cdp.coinbase.com/coinbase-business/docs/api-prices"
+  },
+  {
+    "id": "kraken-ticker",
+    "name": "Kraken Ticker",
+    "what": "Kraken public market ticker: bid, ask, volume, high/low",
+    "category": "Crypto & Finance",
+    "endpoint": "https://api.kraken.com/0/public/Ticker?pair=XBTUSD",
+    "auth": "none",
+    "docs": "https://docs.kraken.com/api/docs/rest-api/get-ticker-information"
+  },
+  {
+    "id": "bitfinex-ticker",
+    "name": "Bitfinex Ticker",
+    "what": "Bitfinex public ticker: mid, bid, ask, last, volume",
+    "category": "Crypto & Finance",
+    "endpoint": "https://api.bitfinex.com/v1/pubticker/btcusd",
+    "auth": "none",
+    "docs": "https://docs.bitfinex.com/reference/rest-public-ticker"
+  },
+  {
+    "id": "gemini-ticker",
+    "name": "Gemini Ticker",
+    "what": "Gemini public ticker: bid, ask, last, volume",
+    "category": "Crypto & Finance",
+    "endpoint": "https://api.gemini.com/v1/pubticker/btcusd",
+    "auth": "none",
+    "docs": "https://docs.gemini.com/rest-api/#ticker"
+  },
+  {
+    "id": "bigdatacloud-reverse",
+    "name": "BigDataCloud Reverse Geocode",
+    "what": "Coordinates to city, country, postcode, timezone",
+    "category": "Countries & Geo",
+    "endpoint": "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=52.37&longitude=4.89&localityLanguage=en",
+    "auth": "none",
+    "docs": "https://www.bigdatacloud.com/free-api/free-reverse-geocode-to-city-api"
+  },
+  {
+    "id": "open-elevation",
+    "name": "Open Elevation",
+    "what": "Elevation in metres for any lat/lng point",
+    "category": "Countries & Geo",
+    "endpoint": "https://api.open-elevation.com/api/v1/lookup?locations=52.37,4.89",
+    "auth": "none",
+    "docs": "https://open-elevation.com/"
+  },
+  {
+    "id": "country-is",
+    "name": "Country.is",
+    "what": "IP address to country code",
+    "category": "Countries & Geo",
+    "endpoint": "https://api.country.is/8.8.8.8",
+    "auth": "none",
+    "docs": "https://country.is/"
+  },
+  {
+    "id": "ipify",
+    "name": "ipify",
+    "what": "Your public IP address, plain or JSON",
+    "category": "Countries & Geo",
+    "endpoint": "https://api.ipify.org?format=json",
+    "auth": "none",
+    "docs": "https://www.ipify.org/"
+  },
+  {
+    "id": "bible-api",
+    "name": "Bible API",
+    "what": "Bible verses in multiple translations",
+    "category": "Books",
+    "endpoint": "https://bible-api.com/john+3:16",
+    "auth": "none",
+    "docs": "https://bible-api.com/"
+  },
+  {
+    "id": "quran-cloud",
+    "name": "Quran Cloud",
+    "what": "Quran verses with translations and editions",
+    "category": "Books",
+    "endpoint": "https://api.alquran.cloud/v1/ayah/2:255/en.asad",
+    "auth": "none",
+    "docs": "https://alquran.cloud/api"
+  },
+  {
+    "id": "xkcd",
+    "name": "xkcd",
+    "what": "Latest xkcd comic metadata and image URL",
+    "category": "Jokes & Fun",
+    "endpoint": "https://xkcd.com/info.0.json",
+    "auth": "none",
+    "docs": "https://xkcd.com/json.html"
+  },
+  {
+    "id": "yesno",
+    "name": "YesNo.wtf",
+    "what": "Random yes/no answer with a GIF",
+    "category": "Jokes & Fun",
+    "endpoint": "https://yesno.wtf/api",
+    "auth": "none",
+    "docs": "https://yesno.wtf/api"
+  },
+  {
+    "id": "ron-swanson",
+    "name": "Ron Swanson Quotes",
+    "what": "Random Ron Swanson quotes",
+    "category": "Jokes & Fun",
+    "endpoint": "https://ron-swanson-quotes.herokuapp.com/v2/quotes",
+    "auth": "none",
+    "docs": "https://github.com/jamesseanwright/ron-swanson-quotes"
+  },
+  {
+    "id": "thecolorapi",
+    "name": "TheColorAPI",
+    "what": "Hex to RGB, HSL, CMYK, name, contrast, SVG preview",
+    "category": "Jokes & Fun",
+    "endpoint": "https://www.thecolorapi.com/id?hex=24B1E0",
+    "auth": "none",
+    "docs": "https://www.thecolorapi.com/docs"
+  },
+  {
+    "id": "httpbin",
+    "name": "httpbin",
+    "what": "HTTP request/response inspection and test endpoints",
+    "category": "Dev Tools",
+    "endpoint": "https://httpbin.org/json",
+    "auth": "none",
+    "docs": "https://httpbin.org/"
+  },
+  {
+    "id": "iseven",
+    "name": "isEven API",
+    "what": "Definitive answer on whether a number is even",
+    "category": "Dev Tools",
+    "endpoint": "https://api.isevenapi.xyz/api/iseven/6",
+    "auth": "none",
+    "docs": "https://isevenapi.xyz/"
+  },
+  {
+    "id": "wiktionary",
+    "name": "Wiktionary REST",
+    "what": "Word definitions across languages",
+    "category": "Dev Tools",
+    "endpoint": "https://en.wiktionary.org/api/rest_v1/page/definition/hello",
+    "auth": "none",
+    "docs": "https://en.wiktionary.org/api/rest_v1/"
+  },
+  {
+    "id": "urban-dictionary",
+    "name": "Urban Dictionary",
+    "what": "Slang definitions with examples and votes",
+    "category": "Dev Tools",
+    "endpoint": "https://api.urbandictionary.com/v0/define?term=test",
+    "auth": "none",
+    "docs": "https://api.urbandictionary.com/v0/define?term=test"
+  },
+  {
+    "id": "mymemory",
+    "name": "MyMemory Translation",
+    "what": "Free translation between 100+ language pairs",
+    "category": "Dev Tools",
+    "endpoint": "https://api.mymemory.translated.net/get?q=hello&langpair=en|hi",
+    "auth": "none",
+    "docs": "https://mymemory.translated.net/doc/spec.php"
+  },
+  {
+    "id": "artic",
+    "name": "Art Institute of Chicago",
+    "what": "133k+ open-access artworks with images and metadata",
+    "category": "Images",
+    "endpoint": "https://api.artic.edu/api/v1/artworks?limit=1",
+    "auth": "none",
+    "docs": "https://api.artic.edu/docs/"
+  },
+  {
+    "id": "spaceflight-news",
+    "name": "Spaceflight News",
+    "what": "Space industry news articles, launches and events",
+    "category": "Space & Science",
+    "endpoint": "https://api.spaceflightnewsapi.net/v4/articles/?limit=1",
+    "auth": "none",
+    "docs": "https://api.spaceflightnewsapi.net/v4/docs/"
+  },
+  {
+    "id": "openalex",
+    "name": "OpenAlex",
+    "what": "250M+ scholarly works, authors, institutions, citations",
+    "category": "Data & Knowledge",
+    "endpoint": "https://api.openalex.org/works?search=CRISPR&per_page=1",
+    "auth": "none",
+    "docs": "https://docs.openalex.org/"
+  },
+  {
+    "id": "pubmed",
+    "name": "PubMed E-utilities",
+    "what": "36M+ biomedical papers — search and fetch",
+    "category": "Data & Knowledge",
+    "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=covid&retmode=json",
+    "auth": "none",
+    "docs": "https://www.ncbi.nlm.nih.gov/books/NBK25501/"
+  },
+  {
+    "id": "pubchem",
+    "name": "PubChem",
+    "what": "Chemical compound data — formula, structure, properties",
+    "category": "Data & Knowledge",
+    "endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin/property/MolecularFormula/JSON",
+    "auth": "none",
+    "docs": "https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest"
+  },
+  {
+    "id": "open-brewery-db",
+    "name": "Open Brewery DB",
+    "what": "Breweries worldwide — name, type, location, website",
+    "category": "Food & Drink",
+    "endpoint": "https://api.openbrewerydb.org/v1/breweries?per_page=1",
+    "auth": "none",
+    "docs": "https://www.openbrewerydb.org/documentation"
+  },
+  {
+    "id": "lyrics-ovh",
+    "name": "Lyrics.ovh",
+    "what": "Song lyrics by artist and title",
+    "category": "Entertainment",
+    "endpoint": "https://api.lyrics.ovh/v1/coldplay/yellow",
+    "auth": "none",
+    "docs": "https://lyricsovh.docs.apiary.io/"
+  },
+  {
+    "id": "cheapshark",
+    "name": "CheapShark",
+    "what": "Live game deals across 30+ stores",
+    "category": "Games",
+    "endpoint": "https://www.cheapshark.com/api/1.0/deals?pageSize=1",
+    "auth": "none",
+    "docs": "https://apidocs.cheapshark.com/"
+  },
+  {
+    "id": "pokemon-tcg",
+    "name": "Pokémon TCG",
+    "what": "Pokémon trading card data, prices, legalities",
+    "category": "Games",
+    "endpoint": "https://api.pokemontcg.io/v2/cards?pageSize=1",
+    "auth": "none",
+    "docs": "https://docs.pokemontcg.io/"
+  },
+  {
+    "id": "chess-com",
+    "name": "Chess.com",
+    "what": "Chess.com player profiles and rating stats",
+    "category": "Games",
+    "endpoint": "https://api.chess.com/pub/player/hikaru/stats",
+    "auth": "none",
+    "docs": "https://www.chess.com/news/view/published-data-api"
   }
 ]

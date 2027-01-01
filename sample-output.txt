@@ -1,5 +1,5 @@
 $ node run.js weather
-APIForge — 82 free no-key APIs, 13 categories (live-tested 1 Jan 2027)
+APIForge — 115 free no-key APIs, 13 categories (live-tested 1 Jan 2027)
 [Weather] Open-Meteo Forecast — Weather forecast for any coordinates, no key
   https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.20&current=temperature_2m,wind_speed_10m  (id: open-meteo-forecast)
 [Weather] Open-Meteo Geocoding — City name to coordinates

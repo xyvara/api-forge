@@ -19,3 +19,10 @@
   Right for commercial APIs, heavy for data that is already free and keyless.
 - APIForge: only the keyless shelf, every endpoint verified alive on a stated date,
   live browser playground, curl/fetch copy buttons, honest CORS message.
+
+## 33 unique APIs added — 1 Jan 2027
+Boss-supplied list (33 entries) live-tested direct + via proxy: all 33 answered HTTP 200.
+Binance main host returned 451 (geo-restricted) direct and via proxy, so its official public
+market-data host data-api.binance.vision is used instead (200 both ways). MyMemory/OpenAlex
+rate-limited direct but 200 via proxy; Art Institute/CheapShark direct fetch failed but 200 via proxy.
+Catalog: 82 -> 115.

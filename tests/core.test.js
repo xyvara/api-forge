@@ -1,18 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CATALOG, categoriesWithCounts, searchApis, getById, curlCommand, fetchSnippet, stats, validateUrl, parseKeyValues, applyQuery, responseKind, buildRequest } from '../src/core.js';
-test('catalog exactly 82, no key, https, unique', () => {
-  assert.equal(CATALOG.length, 82);
+test('catalog exactly 115, no key, https, unique', () => {
+  assert.equal(CATALOG.length, 115);
   assert.ok(CATALOG.every(a => a.auth === 'none' && a.endpoint.startsWith('https://')));
-  assert.equal(new Set(CATALOG.map(a=>a.id)).size, 82);
-  assert.equal(new Set(CATALOG.map(a=>a.name)).size, 82);
+  assert.equal(new Set(CATALOG.map(a=>a.id)).size, 115);
+  assert.equal(new Set(CATALOG.map(a=>a.name)).size, 115);
   for (const a of CATALOG) for (const k of ['name','what','category','docs']) assert.ok(a[k]?.length > 2, a.id+k);
 });
-test('categories 13 counts add up', () => { const c=categoriesWithCounts(); assert.equal(c.length,13); assert.equal(c.reduce((s,x)=>s+x.count,0),82); });
+test('categories 13 counts add up', () => { const c=categoriesWithCounts(); assert.equal(c.length,13); assert.equal(c.reduce((s,x)=>s+x.count,0),115); });
 test('search, filter, sort', () => {
   assert.ok(searchApis('weather').length >= 3);
   assert.ok(searchApis('','Animals').every(a=>a.category==='Animals'));
-  assert.equal(searchApis('').length,82); assert.equal(searchApis('zzzz-no').length,0);
+  assert.equal(searchApis('').length,115); assert.equal(searchApis('zzzz-no').length,0);
   const d=searchApis('','All',CATALOG,'name-desc'); assert.ok(d[0].name.localeCompare(d.at(-1).name)>0);
   assert.ok(searchApis('cat picture').length>=0);
 });
@@ -35,5 +35,5 @@ test('curl/fetch correct for method headers body and non-json', () => {
 });
 test('response kind + stats', () => {
   assert.equal(responseKind('image/png'),'image'); assert.equal(responseKind('application/json; charset=utf-8'),'json'); assert.equal(responseKind('text/html'),'text');
-  const s=stats(); assert.deepEqual([s.apis,s.categories,s.keysNeeded,s.price],[82,13,0,0]);
+  const s=stats(); assert.deepEqual([s.apis,s.categories,s.keysNeeded,s.price],[115,13,0,0]);
 });
