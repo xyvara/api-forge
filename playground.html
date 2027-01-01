@@ -33,23 +33,31 @@ async function copyText(text,btn){try{await navigator.clipboard.writeText(text)}
 $('copy-curl').addEventListener('click',e=>copyText("curl '"+pgUrl.value.replace(/'/g,"'\\''")+"'",e.currentTarget));
 $('copy-fetch').addEventListener('click',e=>copyText("const res = await fetch("+JSON.stringify(pgUrl.value)+");\nif (!res.ok) throw new Error('HTTP ' + res.status);\nconst ct = res.headers.get('content-type') || '';\nconst data = ct.includes('application/json') ? await res.json() : await res.text();\nconsole.log(data);",e.currentTarget));
 $('copy-link').addEventListener('click',e=>copyText(location.href,e.currentTarget));
+let runSeq=0;
 $('run').addEventListener('click',async()=>{
  let url;try{url=new URL(pgUrl.value)}catch(e){statusEl.textContent='Invalid URL';dot.className='dot err';out.textContent='That URL is not valid. Check it and try again.';return}
  if(url.protocol!=='https:'){statusEl.textContent='HTTPS only';dot.className='dot err';out.textContent='Only https URLs can run here.';return}
  if(inFlight)inFlight.abort();
- const ctrl=new AbortController();inFlight=ctrl;
- const timer=setTimeout(()=>ctrl.abort(),15000),t0=performance.now();
+ const myRun=++runSeq;
+ const ctrl=new AbortController();inFlight=ctrl;let timedOut=false;
+ const timer=setTimeout(()=>{timedOut=true;ctrl.abort()},15000),t0=performance.now();
  statusEl.textContent='Running…';timeEl.textContent='';dot.className='dot';out.textContent='Waiting for response…';img.style.display='none';
  if(imgUrl){URL.revokeObjectURL(imgUrl);imgUrl=null}
  try{const proxyBase=location.protocol.startsWith('http')?location.origin:'https://xyvara-api-forge.vercel.app';
-  let res;try{res=await fetch(proxyBase+'/api/proxy?url='+encodeURIComponent(url.href),{signal:ctrl.signal})}catch(pe){if(pe.name==='AbortError')throw pe;res=await fetch(url,{signal:ctrl.signal})}
+  const proxyUrl=proxyBase+'/api/proxy?url='+encodeURIComponent(url.href);
+  let res;try{res=await fetch(proxyUrl,{signal:ctrl.signal})}
+  catch(pe){if(pe.name==='AbortError')throw pe;
+   try{await new Promise(r=>setTimeout(r,400));if(ctrl.signal.aborted)throw pe;res=await fetch(proxyUrl,{signal:ctrl.signal})}
+   catch(pe2){if(pe2.name==='AbortError')throw pe2;res=await fetch(url,{signal:ctrl.signal})}}
+  if(myRun!==runSeq)return;
   const ct=res.headers.get('content-type')||'',via=res.headers.get('x-upstream-status')?' · via proxy':'';
-  if(ct.startsWith('image/')&&res.ok){const blob=await res.blob();imgUrl=URL.createObjectURL(blob);img.src=imgUrl;img.style.display='block';out.textContent='Image response ('+ct+', '+blob.size+' bytes)'}
-  else{const text=await res.text();try{out.textContent=JSON.stringify(JSON.parse(text),null,2).slice(0,20000)}catch(e){out.textContent=text.slice(0,20000)||'(empty response)'}}
-  statusEl.textContent='HTTP '+res.status+(res.ok?' OK':'')+via;dot.className='dot '+(res.ok?'ok':'err');
- }catch(err){statusEl.textContent=err.name==='AbortError'?'Timed out (15s)':'Request failed';dot.className='dot err';
-  out.textContent=err.name==='AbortError'?'The API took longer than 15 seconds. Try again, or copy the curl and run it from your terminal.':'Request failed even through the proxy. The API may be down or rate-limited — copy the curl and test it from your terminal.\n\n'+err.message;
- }finally{clearTimeout(timer);if(inFlight===ctrl)inFlight=null;timeEl.textContent=Math.round(performance.now()-t0)+' ms'}
+  if(ct.startsWith('image/')&&res.ok){const blob=await res.blob();if(myRun!==runSeq)return;imgUrl=URL.createObjectURL(blob);img.src=imgUrl;img.style.display='block';out.textContent='Image response ('+ct+', '+blob.size+' bytes)'}
+  else{const text=await res.text();if(myRun!==runSeq)return;try{out.textContent=JSON.stringify(JSON.parse(text),null,2).slice(0,20000)}catch(e){out.textContent=text.slice(0,20000)||'(empty response)'}}
+  statusEl.textContent=res.status===504?'Timed out (12s)':'HTTP '+res.status+(res.ok?' OK':'')+via;dot.className='dot '+(res.ok?'ok':'err');
+ }catch(err){if(myRun!==runSeq||(err.name==='AbortError'&&!timedOut))return;
+  statusEl.textContent=timedOut?'Timed out (15s)':'Request failed';dot.className='dot err';
+  out.textContent=timedOut?'The API took longer than 15 seconds. Try again, or copy the curl and run it from your terminal.':'Request failed even through the proxy. The API may be down or rate-limited — copy the curl and test it from your terminal.\n\n'+err.message;
+ }finally{clearTimeout(timer);if(myRun===runSeq){if(inFlight===ctrl)inFlight=null;timeEl.textContent=Math.round(performance.now()-t0)+' ms'}}
 });
 const pick=$('pick-search'),list=$('pick-list');
 function renderPick(q=''){list.replaceChildren(...CATALOG.filter(a=>(a.name+' '+a.category+' '+a.what).toLowerCase().includes(q)).slice(0,30).map(a=>{const l=document.createElement('a');l.className='btn';l.style.margin='4px';l.href='playground.html?api='+a.id;l.textContent=a.name;return l}))}

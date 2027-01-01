@@ -16,3 +16,11 @@ test('proxy passthrough + redirect revalidate',async()=>{
  const redir=async()=>new Response(null,{status:302,headers:{location:'https://127.0.0.1/secret'}});
  const r2=await proxyFetch('https://example.com/a',{fetchImpl:redir,lookup:pub});
  assert.equal(r2.status,400);});
+test('transient network error retried once, instant AbortError is not timeout',async()=>{
+ let n=0;const flaky=async()=>{n++;if(n===1){const e=new Error('socket reset');e.name='AbortError';throw e}return new Response('{"ok":true}',{status:200,headers:{'content-type':'application/json'}})};
+ const r=await proxyFetch('https://example.com/a',{fetchImpl:flaky,lookup:pub});
+ assert.equal(r.status,200);assert.equal(n,2);});
+test('real deadline expiry is 504',async()=>{
+ const hang=(u,o)=>new Promise((_,rej)=>o.signal.addEventListener('abort',()=>{const e=new Error('aborted');e.name='AbortError';rej(e)}));
+ const r=await proxyFetch('https://example.com/a',{fetchImpl:hang,lookup:pub,timeoutMs:300});
+ assert.equal(r.status,504);assert.ok(r.ms>=250&&r.ms<3000,r.ms);});
