@@ -6,9 +6,10 @@ if (args[0] === '--try') {
   const api = getById(args[1]);
   if (!api) { console.error('Unknown id. Run: node run.js'); process.exit(1); }
   console.log(api.name, '-', api.what); console.log(curlCommand(api));
-  const res = await fetch(api.endpoint);
-  console.log('HTTP', res.status);
-  console.log((await res.text()).slice(0, 800));
+  const res = await fetch(api.endpoint, { signal: AbortSignal.timeout(15000) });
+  console.log('HTTP', res.status, res.headers.get('content-type') || '');
+  if ((res.headers.get('content-type') || '').startsWith('image/')) console.log('[image response]');
+  else console.log((await res.text()).slice(0, 800));
 } else {
   const list = searchApis(args.join(' '));
   const s = stats();

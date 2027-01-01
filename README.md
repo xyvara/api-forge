@@ -2,7 +2,11 @@
 
 # APIFORGE
 
-### Every free API. One forge.
+### Playground
+
+The web playground sends real requests from your browser: GET, POST, PUT, PATCH, DELETE and HEAD, editable URL, query parameters, custom headers and request body. It shows status, response time and response headers, formats JSON, previews images only on successful responses, and generates matching curl and fetch code. Requests time out after 15 seconds including body reading. Never paste secret keys — requests go directly from your browser to the API.
+
+## Every free API. One forge.
 
 *82 real free APIs that need no key and no signup — every endpoint live-tested on 1 Jan 2027, with a browser playground so you see the real response before you write a line of code.*
 
@@ -185,5 +189,5 @@ Full real output in `sample-output.txt`.
 
 ## Team / Acknowledgments
 
-Built by **Xyvara Labs** — https://xyvara-labs.vercel.app · MIT License.
+Built by **Xyvara Labs** · MIT License.
 All APIs belong to their owners; check each docs page for rate limits, attribution and terms. If you run one of these APIs: thank you — you keep the free web alive. ⭐ Star the repo if it saved you an evening.

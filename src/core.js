@@ -747,18 +747,72 @@ export function categoriesWithCounts(catalog = CATALOG) {
   for (const api of catalog) map.set(api.category, (map.get(api.category) || 0) + 1);
   return [...map.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }
-export function searchApis(query = '', category = 'All', catalog = CATALOG) {
+export function searchApis(query = '', category = 'All', catalog = CATALOG, sort = 'name') {
   const q = String(query).trim().toLowerCase();
-  return catalog.filter(api => {
+  const list = catalog.filter(api => {
     if (category && category !== 'All' && api.category !== category) return false;
     if (!q) return true;
-    return (api.name + ' ' + api.what + ' ' + api.category + ' ' + api.endpoint).toLowerCase().includes(q);
+    return q.split(/\s+/).every(w => (api.name + ' ' + api.what + ' ' + api.category + ' ' + api.endpoint).toLowerCase().includes(w));
   });
+  const by = {
+    name: (a,b)=>a.name.localeCompare(b.name),
+    'name-desc': (a,b)=>b.name.localeCompare(a.name),
+    category: (a,b)=>a.category.localeCompare(b.category)||a.name.localeCompare(b.name),
+  };
+  return list.sort(by[sort] || by.name);
 }
 export function getById(id, catalog = CATALOG) { return catalog.find(a => a.id === id) || null; }
-export function curlCommand(api) { return `curl "${api.endpoint}"`; }
-export function fetchSnippet(api) {
-  return `const res = await fetch("${api.endpoint}");\nconst data = await res.json();\nconsole.log(data);`;
+export function validateUrl(raw) {
+  let u; try { u = new URL(String(raw).trim()); } catch { return { ok:false, error:'That URL is not valid. Check for missing https:// or spaces.' }; }
+  if (!['http:','https:'].includes(u.protocol)) return { ok:false, error:'Only http and https URLs can be sent from the browser.' };
+  if (u.username || u.password) return { ok:false, error:'Remove the username/password from the URL. Secrets do not belong in URLs.' };
+  return { ok:true, url:u.toString() };
+}
+export function parseKeyValues(text) {
+  const out = {};
+  for (const line of String(text||'').split('\n')) {
+    const t = line.trim(); if (!t || t.startsWith('#')) continue;
+    const i = t.indexOf(':') >= 0 && !t.includes('=') ? t.indexOf(':') : t.indexOf('=');
+    if (i < 1) continue;
+    const k = t.slice(0,i).trim(), v = t.slice(i+1).trim();
+    if (/^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/.test(k)) out[k]=v;
+  }
+  return out;
+}
+export function applyQuery(rawUrl, queryText) {
+  const v = validateUrl(rawUrl); if (!v.ok) return v;
+  const u = new URL(v.url);
+  for (const [k,val] of Object.entries(parseKeyValues(queryText))) u.searchParams.set(k,val);
+  return { ok:true, url:u.toString() };
+}
+const shQuote = s => "'" + String(s).replace(/'/g, "'\\''") + "'";
+export function buildRequest({ method='GET', url, headers={}, body='' } = {}) {
+  const m = String(method).toUpperCase();
+  return { method:m, url:String(url||''), headers:{...headers}, body: ['GET','HEAD'].includes(m) ? '' : String(body||'') };
+}
+export function curlCommand(apiOrReq) {
+  const r = apiOrReq && apiOrReq.endpoint ? buildRequest({url:apiOrReq.endpoint}) : buildRequest(apiOrReq||{});
+  const parts = ['curl'];
+  if (r.method !== 'GET') parts.push('-X', r.method);
+  parts.push(shQuote(r.url));
+  for (const [k,v] of Object.entries(r.headers)) parts.push('-H', shQuote(k+': '+v));
+  if (r.body) parts.push('--data', shQuote(r.body));
+  return parts.join(' ');
+}
+export function fetchSnippet(apiOrReq) {
+  const r = apiOrReq && apiOrReq.endpoint ? buildRequest({url:apiOrReq.endpoint}) : buildRequest(apiOrReq||{});
+  const opts = [];
+  if (r.method !== 'GET') opts.push('  method: ' + JSON.stringify(r.method));
+  if (Object.keys(r.headers).length) opts.push('  headers: ' + JSON.stringify(r.headers, null, 2).replace(/\n/g,'\n  '));
+  if (r.body) opts.push('  body: ' + JSON.stringify(r.body));
+  const call = opts.length ? `fetch(${JSON.stringify(r.url)}, {\n${opts.join(',\n')}\n})` : `fetch(${JSON.stringify(r.url)})`;
+  return `const res = await ${call};\nif (!res.ok) throw new Error("HTTP " + res.status);\nconst type = res.headers.get("content-type") || "";\nconst data = type.includes("application/json") ? await res.json() : await res.text();\nconsole.log(data);`;
+}
+export function responseKind(contentType='') {
+  const t = String(contentType).toLowerCase();
+  if (t.startsWith('image/')) return 'image';
+  if (t.includes('application/json') || t.endsWith('+json')) return 'json';
+  return 'text';
 }
 export function stats(catalog = CATALOG) {
   return { apis: catalog.length, categories: categoriesWithCounts(catalog).length, keysNeeded: catalog.filter(a => a.auth !== 'none').length, price: 0 };
