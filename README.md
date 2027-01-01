@@ -4,7 +4,9 @@
 
 ### Playground proxy
 
-The playground runs requests through `/api/proxy?url=<https-url>` (Vercel serverless, GET only, https only, private/local hosts blocked, 12s timeout, 2 MB limit), so browser CORS walls do not break live tests. Real upstream status and timing are shown.
+The playground runs requests through `/api/proxy?url=<https-url>` (Vercel serverless, GET only, https only, 12s timeout, 2 MB limit), so browser CORS walls do not break live tests. Real upstream status and timing are shown.
+
+**SSRF guard (`src/proxy-core.js`, tested in `tests/proxy.test.js`):** rejects non-https URLs, URLs with credentials, `localhost`, `*.local` and `*.internal`; rejects IP literals and DNS results in 0.0.0.0/8, 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, multicast/reserved (224+), `::1`, `::`, `fe80::/10`, `fc00::/7` and IPv4-mapped private forms. Redirects are followed manually (max 3) and every hop is re-validated, so a public URL cannot redirect into a private range. Honest limit: DNS is checked then fetched by hostname (no IP pinning), so a fast DNS-rebinding TOCTOU is not fully excluded.
 
 Pages: Home, Categories, APIs (browse), Playground (`playground.html?api=<slug>`), Guide — each on its own page.
 
@@ -77,7 +79,8 @@ sequenceDiagram
 | Module | What it does | Key output |
 |---|---|---|
 | `src/core.js` | The catalog (82 APIs: name, what, category, endpoint, auth, docs) + `searchApis`, `categoriesWithCounts`, `getById`, `curlCommand`, `fetchSnippet`, `stats` | One source of truth for site, CLI and tests |
-| `app.js` | Renders cards/chips/categories, animated counters from real stats, live Try fetch with timeout, image + JSON handling, CORS-honest fallback | The whole website, no framework |
+| `forge.css` + inline page JS | Neo-brutalist poster theme, cards, search/filter, playground live fetch via proxy | The whole website, no framework |
+| `api/proxy.js` + `src/proxy-core.js` | Serverless GET proxy with SSRF guard (see below) | CORS-free live tests |
 | `run.js` | CLI: search the catalog, or `--try <id>` to call an endpoint live | Terminal-first access |
 | `scripts/retest.mjs` | Re-calls every endpoint and reports which still answer 200 | Keeps the "live-tested" claim honest |
 | `data/catalog.json` | Machine-readable copy of the catalog | Reuse in your own tools |
@@ -127,14 +130,16 @@ Plus the live endpoint test itself: 82/82 catalog endpoints answered HTTP 200 on
 
 ```
 api-forge/
-├── index.html          # Home: hero, counters, featured, categories
-├── browse.html         # Search + category filter
-├── try.html            # Live playground
-├── categories.html     # Category shelves
-├── guide.html          # 2-minute guide, CORS, rate limits
-├── pricing.html        # ₹0, honestly
-├── style.css           # Forge theme, animations, responsive
-├── app.js              # Rendering + live fetch logic
+├── index.html          # Home: search + buttons
+├── browse.html         # All 82 API cards, search + category filter (?q= / ?cat=)
+├── categories.html     # 13 category cards
+├── playground.html     # Live playground (?api=<slug>)
+├── guide.html          # Guide (pricing.html / try.html redirect here / to playground)
+├── 404.html            # Not found
+├── forge.css           # Neo-brutalist theme, responsive, mobile bottom nav
+├── og.png              # 1200x630 social preview
+├── api/proxy.js        # Vercel serverless proxy entry
+├── src/proxy-core.js   # SSRF guard + proxy fetch
 ├── src/core.js         # Catalog + search/filter/stats
 ├── run.js              # CLI search and live try
 ├── scripts/retest.mjs  # Re-verify every endpoint

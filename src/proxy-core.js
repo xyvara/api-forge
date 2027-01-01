@@ -11,7 +11,7 @@ export async function validateTarget(raw,lookup=dns.lookup){
   let u; try{u=new URL(raw)}catch{return{ok:false,error:'Invalid URL'}}
   if(u.protocol!=='https:')return{ok:false,error:'Only https URLs are allowed'};
   if(u.username||u.password)return{ok:false,error:'URLs with credentials are not allowed'};
-  const host=u.hostname.toLowerCase();
+  const host=u.hostname.toLowerCase().replace(/^\[|\]$/g,'');
   if(host==='localhost'||host.endsWith('.local')||host.endsWith('.internal'))return{ok:false,error:'Local hosts are blocked'};
   if(net.isIP(host)){ if(isPrivateIp(host))return{ok:false,error:'Private IPs are blocked'}; return{ok:true,url:u}; }
   let addrs; try{addrs=await lookup(host,{all:true})}catch{return{ok:false,error:'DNS lookup failed for '+host}}
