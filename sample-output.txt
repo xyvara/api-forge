@@ -1,0 +1,20 @@
+$ node run.js weather
+APIForge — 82 free no-key APIs, 13 categories (live-tested 1 Jan 2027)
+[Weather] Open-Meteo Forecast — Weather forecast for any coordinates, no key
+  https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.20&current=temperature_2m,wind_speed_10m  (id: open-meteo-forecast)
+[Weather] Open-Meteo Geocoding — City name to coordinates
+  https://geocoding-api.open-meteo.com/v1/search?name=Delhi&count=1  (id: open-meteo-geocoding)
+[Weather] wttr.in — Weather in JSON for any city
+  https://wttr.in/Delhi?format=j1  (id: wttr-in)
+[Weather] 7Timer — Astronomical weather forecast
+  https://www.7timer.info/bin/api.pl?lon=77.2&lat=28.6&product=astro&output=json  (id: 7timer)
+[Weather] Sunrise Sunset — Sun times for coordinates
+  https://api.sunrise-sunset.org/json?lat=28.61&lng=77.20  (id: sunrise-sunset)
+
+5 shown. Try one: node run.js --try open-meteo-forecast
+
+$ node run.js --try cat-facts
+Cat Facts - Random cat facts
+curl "https://catfact.ninja/fact"
+HTTP 200
+{"fact":"There are approximately 60,000 hairs per square inch on the back of a cat and about 120,000 per square inch on its underside.","length":125}
