@@ -1,4 +1,3 @@
 # APIForge design
-Skills read (principles only, nothing installed): Anthropic frontend-design (subject-grounded identity, token plan, refuse generic defaults), impeccable (product/operate mode, brief wins, redesign replaces look keeps truth), theme-factory (tokens-first CSS variables), accesslint (contrast, focus, semantic, colour not only signal), playwright principle (verify output, screenshots when possible).
-Identity (Boss 2027-01-01 colour change): deep ocean ink #06121b, panel #0e2434, aqua accent #2dd4bf, sky #38bdf8, text #eef7fa, muted #b9d2dd. Bricolage Grotesque display, Public Sans body, JetBrains Mono code. Type tokens --fs-h1/h2/h3/lead/body/card-title/card/small/micro with line-height tokens; card text padded inside cards, endpoints wrap, no overflow.
-Layout (Boss): home 1-2 things, Categories/APIs/Playground/Guide separate pages, header, cards, mobile bottom nav.
+
+V4 cream poster (Boss approved 2027-01-01): warm paper #F6F1E7, ink borders, hard offset shadows, electric lime + coral + violet, Bricolage Grotesque + Instrument Serif italic + IBM Plex Mono. Header, cards, separate pages (Home/Categories/APIs/Playground/Guide), mobile bottom nav, proxy playground. Tokens in forge.css :root.
