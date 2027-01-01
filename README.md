@@ -2,7 +2,13 @@
 
 # APIFORGE
 
-### Playground
+### Playground proxy
+
+The playground runs requests through `/api/proxy?url=<https-url>` (Vercel serverless, GET only, https only, private/local hosts blocked, 12s timeout, 2 MB limit), so browser CORS walls do not break live tests. Real upstream status and timing are shown.
+
+Pages: Home, Categories, APIs (browse), Playground (`playground.html?api=<slug>`), Guide — each on its own page.
+
+## Playground
 
 The web playground sends real requests from your browser: GET, POST, PUT, PATCH, DELETE and HEAD, editable URL, query parameters, custom headers and request body. It shows status, response time and response headers, formats JSON, previews images only on successful responses, and generates matching curl and fetch code. Requests time out after 15 seconds including body reading. Never paste secret keys — requests go directly from your browser to the API.
 
