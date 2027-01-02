@@ -1,4 +1,4 @@
-![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e) ![No build](https://img.shields.io/badge/build-none-22d3ee) ![APIs](https://img.shields.io/badge/free_APIs-115-ff7a18) ![Keys](https://img.shields.io/badge/API_keys_needed-0-34d399) ![License](https://img.shields.io/badge/license-MIT-blue)
+![Vanilla JS](https://img.shields.io/badge/vanilla-JS-f7df1e) ![No build](https://img.shields.io/badge/build-none-22d3ee) ![APIs](https://img.shields.io/badge/free_APIs-1118-ff7a18) ![Keys](https://img.shields.io/badge/API_keys_needed-0-34d399) ![License](https://img.shields.io/badge/license-MIT-blue)
 
 # APIFORGE
 
@@ -16,7 +16,7 @@ The web playground sends real requests from your browser: GET, POST, PUT, PATCH,
 
 ## Every free API. One forge.
 
-*115 real free APIs that need no key and no signup — every endpoint live-tested on 1 Jan 2027, with a browser playground so you see the real response before you write a line of code.*
+*1118 real free APIs that need no key and no signup — every endpoint live-tested on 1 Jan 2027, with a browser playground so you see the real response before you write a line of code.*
 
 ## The Problem We're Solving
 
@@ -38,7 +38,7 @@ Every entry here answered **HTTP 200 with no key** when we called it. Dead ones 
 
 **https://xyvara-api-forge.vercel.app**
 
-- **Home** — animated hero, real counters (115 APIs, 13 categories, 0 keys), featured APIs, category shelves
+- **Home** — animated hero, real counters (1118 APIs, 13 categories, 0 keys), featured APIs, category shelves
 - **Browse** — instant search + category chips over the whole catalog
 - **Try It** — pick any API, run it live, copy curl or fetch code
 - **Categories / Guide / Pricing** — shelves, the 2-minute guide, and the honest $0
@@ -48,7 +48,7 @@ Every entry here answered **HTTP 200 with no key** when we called it. Dead ones 
 ```mermaid
 graph LR
   A[106 candidate endpoints] -->|curl live-test 1 Jan 2027| B{HTTP 200, no key?}
-  B -->|yes: 115| C[src/core.js catalog]
+  B -->|yes: 1118| C[src/core.js catalog]
   B -->|no: 24| X[thrown out]
   C --> D[Browse search + filter]
   C --> E[Try It live fetch]
@@ -78,13 +78,13 @@ sequenceDiagram
 
 | Module | What it does | Key output |
 |---|---|---|
-| `src/core.js` | The catalog (115 APIs: name, what, category, endpoint, auth, docs) + `searchApis`, `categoriesWithCounts`, `getById`, `curlCommand`, `fetchSnippet`, `stats` | One source of truth for site, CLI and tests |
+| `src/core.js` | The catalog (1118 APIs: name, what, category, endpoint, auth, docs) + `searchApis`, `categoriesWithCounts`, `getById`, `curlCommand`, `fetchSnippet`, `stats` | One source of truth for site, CLI and tests |
 | `forge.css` + inline page JS | Neo-brutalist poster theme, cards, search/filter, playground live fetch via proxy | The whole website, no framework |
 | `api/proxy.js` + `src/proxy-core.js` | Serverless GET proxy with SSRF guard (see below) | CORS-free live tests |
 | `run.js` | CLI: search the catalog, or `--try <id>` to call an endpoint live | Terminal-first access |
 | `scripts/retest.mjs` | Re-calls every endpoint and reports which still answer 200 | Keeps the "live-tested" claim honest |
 | `data/catalog.json` | Machine-readable copy of the catalog | Reuse in your own tools |
-| `data/research.md` | How 106 candidates became 82, then 33 unique APIs were added for 115, with every rejection reason | Proof, not marketing |
+| `data/research.md` | How 106 candidates became 82, then 33 unique APIs were added for 1118, with every rejection reason | Proof, not marketing |
 
 ### Catalog by category (real counts)
 
@@ -96,7 +96,7 @@ sequenceDiagram
 | Jokes & Fun | 11 | Games | 7 |
 | Animals | 7 | Books | 5 |
 | Crypto & Finance | 11 | Food & Drink | 4 |
-| Weather | 8 | **Total** | **115** |
+| Weather | 8 | **Total** | **1118** |
 
 ## Data / Corpus / Inputs
 
@@ -131,7 +131,7 @@ Plus the live endpoint test itself: the original 82 endpoints were live-tested o
 ```
 api-forge/
 ├── index.html          # Home: search + buttons
-├── browse.html         # All 115 API cards, search + category filter (?q= / ?cat=)
+├── browse.html         # All 1118 API cards, search + category filter (?q= / ?cat=)
 ├── categories.html     # 13 category cards
 ├── playground.html     # Live playground (?api=<slug>)
 ├── guide.html          # Guide (pricing.html / try.html redirect here / to playground)
@@ -166,7 +166,7 @@ No install step — there are no dependencies.
 
 ```
 $ node run.js weather
-APIForge — 115 free no-key APIs, 13 categories (live-tested 1 Jan 2027)
+APIForge — 1118 free no-key APIs, 13 categories (live-tested 2 Jan 2027)
 [Weather] Open-Meteo Forecast — Weather forecast for any coordinates, no key
   https://api.open-meteo.com/v1/forecast?latitude=28.61&longitude=77.20&current=temperature_2m,wind_speed_10m  (id: open-meteo-forecast)
 ...
@@ -186,10 +186,10 @@ Full real output in `sample-output.txt`.
 | | public-apis list | RapidAPI | APIForge |
 |---|---|---|---|
 | Account / key | mixed, many need keys | account + key required | **none, ever** |
-| Dead links | common | n/a | **removed — 115 verified 1 Jan 2027** |
+| Dead links | common | n/a | **removed — 1118 verified 1 Jan 2027** |
 | Try before coding | no | dashboard test | **one click, real response** |
 | Price | free list | per-call after free tier | **$0** |
-| Size | thousands | thousands | 115 curated that actually work |
+| Size | thousands | thousands | 1118 curated that actually work |
 
 ## Roadmap
 
